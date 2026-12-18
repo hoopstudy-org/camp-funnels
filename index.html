@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>#HoopStudy Summer Camps · DJ Sackmann</title>
-<meta name="description" content="Point Guard, Elite and Girls camps with NBA/WNBA skills coach DJ Sackmann. First 100 sign-ups get $100 off. Text Cassels to claim it.">
+<meta name="description" content="Point Guard, Elite and Girls camps with NBA/WNBA skills coach DJ Sackmann. Text Cassels to get your athlete on the list.">
 <link rel="icon" href="https://storage.googleapis.com/msgsndr/sVakBIzA3mLR4AoGtZRE/media/678dd2cb671b4d5429f26bb8.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -335,13 +335,19 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:100;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- Coming-soon switches (classes on <body>) ----------
+   no-dates: hides camp dates.  no-offer: hides the $100 / first-100 offer.
+   Remove a class from <body> to bring that content back. */
+.no-dates [data-dates],.no-offer [data-offer]{display:none!important}
+body:not(.no-offer) [data-soon]{display:none!important}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body class="no-dates no-offer">
 
 <!-- ================= OFFER BAR ================= -->
-<div class="offer" role="region" aria-label="Launch offer">
+<div class="offer" data-offer role="region" aria-label="Launch offer">
   <div class="wrap">
     <span class="pill">Limited</span>
     <span>First <b data-bind="spots">100</b> sign-ups get <b><span data-bind="discount">$100</span> off</b></span>
@@ -356,7 +362,7 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
     <div class="wrap">
       <a class="brand" href="#top" aria-label="#HoopStudy home"><img src="assets/logo-white.png" alt="#HoopStudy"></a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#dates">Dates</a>
+        <a href="#dates" data-dates>Dates</a>
         <a href="#week">The Week</a>
         <a href="#proof">Testimonials</a>
         <a href="#coach">DJ</a>
@@ -395,9 +401,9 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
       <div class="cta-row">
         <a class="btn" href="#" data-text>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
-          Text Cassels · Save $100
+          Text Cassels<span data-offer> · Save $100</span>
         </a>
-        <a class="btn line" href="#dates">See dates</a>
+        <a class="btn line" href="#dates" data-dates>See dates</a>
       </div>
       <div class="chips">
         <span data-bind="days"></span><span data-bind="hours"></span><span>Montclair, NJ</span><span>w/ DJ Sackmann</span>
@@ -410,7 +416,7 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
 <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
 
 <!-- ================= DATES ================= -->
-<section id="dates">
+<section id="dates" data-dates>
   <div class="wrap">
     <div class="head split">
       <div>
@@ -439,7 +445,7 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
   <div class="wrap">
     <div class="head split">
       <div>
-        <div class="kick">Step 2 · See the week</div>
+        <div class="kick"><span data-dates>Step 2 ·</span> See the week</div>
         <h2>4 days.<br><span class="blue">4 quarters.</span></h2>
       </div>
       <p class="short">Every minute is planned. Tap a quarter to see exactly what your athlete does that day.</p>
@@ -481,7 +487,7 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
         <div class="tag2"><b>★ 5.0</b>Parent review</div>
       </div>
       <div>
-        <div class="kick">Step 3 · Elite testimonials</div>
+        <div class="kick"><span data-dates>Step 3 ·</span> Elite testimonials</div>
         <h2>An incredible<br>experience<br><span class="blue">for both of us.</span></h2>
         <blockquote class="big-q">In just 4 days, I saw a remarkable change in my son's attitude, discipline, and accountability. HoopStudy isn't just building better players. They're building young men with the right mindset, work ethic, and character.</blockquote>
         <div class="cite">Mannix Fernandez<span>Parent · HoopStudy Camp</span></div>
@@ -522,15 +528,18 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <div class="kick" style="color:var(--sky)">Limited offer</div>
-      <h2>$100 off.<br><span class="blue">First 100.</span></h2>
-      <p>Text Cassels the camp and week you want. He'll handle the rest and lock in your discount.</p>
+      <div class="kick" style="color:var(--sky)" data-offer>Limited offer</div>
+      <h2 data-offer>$100 off.<br><span class="blue">First 100.</span></h2>
+      <p data-offer>Text Cassels the camp and week you want. He'll handle the rest and lock in your discount.</p>
+      <div class="kick" style="color:var(--sky)" data-soon>Summer camps</div>
+      <h2 data-soon>Be first<br><span class="blue">to know.</span></h2>
+      <p data-soon>Camp dates are coming soon. Text Cassels the camp you're interested in and he'll reach out as soon as they're set.</p>
       <a class="btn" href="#" data-text>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
         Text Cassels now
       </a>
       <div class="dm">Or text Cassels directly at <b data-bind="phone"></b></div>
-      <div class="meter2" data-offer-meter><span data-bind="left2"></span><div class="track"><div class="fill" data-bind="fill2"></div></div></div>
+      <div class="meter2" data-offer data-offer-meter><span data-bind="left2"></span><div class="track"><div class="fill" data-bind="fill2"></div></div></div>
     </div>
     <div class="qr-card">
       <div class="qr" id="qr-final"></div>
@@ -552,9 +561,9 @@ dialog[open] .sheet{animation:sheetIn .3s cubic-bezier(.2,.9,.3,1)}
 <div class="dock" id="dock">
   <a class="btn" href="#" data-text>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
-    Text Cassels <span class="sub">· $100 off</span>
+    Text Cassels <span class="sub" data-offer>· $100 off</span>
   </a>
-  <a class="icon" href="#dates" aria-label="Jump to dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a>
+  <a class="icon" href="#dates" data-dates aria-label="Jump to dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a>
 </div>
 
 <!-- ================= DATE SHEET ================= -->
@@ -624,6 +633,7 @@ const CONFIG = {
   vimeo:          { id: "1047891710", hash: "591b65a95a" },
   days:  "Mon – Thu",
   hours: "10AM – 2PM",
+  // Camp dates and the $100 offer are switched off with the no-dates / no-offer classes on <body>.
 };
 
 const CAMPS = {
@@ -730,7 +740,8 @@ const CLIPS = [
   { title: "Camper interview", sub: "What changed in 4 days", img: "assets/web/shooting.jpg", video: null },
 ];
 
-const MARQUEE = ["Point Guard Camp", "Elite Camp", "Girls Camp", "$100 off · First 100", "Text Cassels", "Montclair, NJ"];
+const SHOW_OFFER = !document.body.classList.contains("no-offer");
+const MARQUEE = ["Point Guard Camp", "Elite Camp", "Girls Camp", ...(SHOW_OFFER ? ["$100 off · First 100"] : []), "Text Cassels", "Montclair, NJ"];
 
 /* =========================================================================
    APP
@@ -759,7 +770,8 @@ function rangeOf(iso){
 function message(){
   const c = CAMPS[state.camp];
   const when = state.session ? ` for the week of ${rangeOf(state.session.start).long}` : "";
-  return `Hi Cassels! I'd like to claim the $${CONFIG.discount} off for HoopStudy ${c.name}${when}. My athlete's name is ___ and they're in grade ___.`;
+  const ask = SHOW_OFFER ? `I'd like to claim the $${CONFIG.discount} off for HoopStudy ${c.name}${when}` : `I'm interested in HoopStudy ${c.name}${when}`;
+  return `Hi Cassels! ${ask}. My athlete's name is ___ and they're in grade ___.`;
 }
 const smsHref = () => `sms:${CONFIG.casselsPhone}?&body=${encodeURIComponent(message())}`;
 function renderQR(el, size){
